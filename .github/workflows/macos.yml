@@ -1,0 +1,83 @@
+name: macos
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet flask waitress
+      - name: The four tests
+        run: python tests.py
+
+  install-on-a-mac:
+    runs-on: macos-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The installer, end to end (no terminal, so INSTAGRAM_YES answers y)
+        run: |
+          INSTAGRAM_YES=1 INSTAGRAM_REPO="$GITHUB_WORKSPACE" INSTAGRAM_BRANCH="$GITHUB_REF_NAME" \
+            bash 1sh_i_instagram_downloader.sh < /dev/null
+      - name: The command
+        run: |
+          instagram version
+          instagram --help | head -5
+      - name: GI Browser - Mozilla's Firefox, the profile, the extension, a real cookie
+        run: |
+          APP="$HOME/Applications/InstagramDownloader"
+          cd "$APP"
+          .venv/bin/python - <<'EOF'
+          import subprocess, time, json, sys
+          import gibrowser
+          print("version:", gibrowser.version())
+          assert gibrowser.installed(), "GI Browser is not installed"
+          r = subprocess.run(["codesign", "--verify", "--deep", "--strict", str(gibrowser.MAC_APP)],
+                             capture_output=True, text=True)
+          print("codesign:", r.returncode, r.stderr.strip()[:300])
+          assert r.returncode == 0, "Mozilla's signature is broken"
+          gibrowser.open_url("https://www.instagram.com/", headless=True)
+          time.sleep(35)
+          print("running:", gibrowser.running())
+          subprocess.run(["pkill", "-f", str(gibrowser.PROFILE)])
+          time.sleep(5)
+          ext = gibrowser.extension_state()
+          print("extensions:", json.dumps(ext))
+          assert any(ext.values()), "Export Cookies is not active in GI Browser"
+          ck = gibrowser.read_cookies(("instagram.com",))
+          print("instagram cookies seen:", sorted({c["name"] for c in ck}))
+          assert ck, "no instagram.com cookie was read from the profile"
+          EOF
+      - name: The server - /health, /api, the page
+        run: |
+          INSTAGRAM_NO_BROWSER=1 instagram > server.log 2>&1 < /dev/null &
+          for i in $(seq 1 40); do
+            PORT=$(cat ~/.mantra/ports/instagram 2>/dev/null) && curl -fs "http://127.0.0.1:$PORT/health" && break
+            sleep 1
+          done
+          echo
+          curl -fs -H 'X-Instagram-Local: 1' "http://127.0.0.1:$PORT/api" | python -m json.tool | head -30
+          curl -fs "http://127.0.0.1:$PORT/" | grep -q "Instagram Downloader"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
+                 -d '{"url":"@x"}' "http://127.0.0.1:$PORT/api/download")
+          test "$code" = 403
+          pkill -f "InstagramDownloader/app.py" || true
+          cat server.log | tail -20
+      - name: The update - instagram update on a git checkout
+        run: instagram update

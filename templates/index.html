@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ name }}</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/static/style.css?v={{ version }}">
+</head>
+<body data-guard="{{ guard }}" data-version="{{ version }}">
+<!-- Every element is here from the first frame. Nothing appears, nothing disappears:
+     what cannot be used yet is dimmed with .off (design-language.md §1). -->
+<header>
+  <span class="name">{{ name }}</span>
+  <span class="ver">v{{ version }}</span>
+  <span id="link" class="dot" title="the server">●</span>
+</header>
+
+<main>
+  <section>
+    <h2>Links</h2>
+    <textarea id="links" rows="4" spellcheck="false"
+      placeholder="Paste Instagram, Facebook or YouTube links, one per line.&#10;@name downloads that person's Instagram stories."></textarea>
+    <div class="row">
+      <button id="paste" class="btn">Paste</button>
+      <button id="go" class="btn off">Download</button>
+      <span id="count" class="dim">no links yet</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Logins</h2>
+    <div class="logins">
+      <div class="login" data-site="instagram"><span class="led"></span><span class="site">Instagram</span><span class="st dim">checking…</span><button class="btn small">Log in</button></div>
+      <div class="login" data-site="facebook"><span class="led"></span><span class="site">Facebook</span><span class="st dim">checking…</span><button class="btn small">Log in</button></div>
+      <div class="login" data-site="youtube"><span class="led"></span><span class="site">YouTube</span><span class="st dim">checking…</span><button class="btn small">Log in</button></div>
+    </div>
+    <div class="row">
+      <button id="browser" class="btn off">GI Browser</button>
+      <span id="browserLine" class="dim">&nbsp;</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="h2row"><h2>Downloads</h2><span id="qline" class="dim">&nbsp;</span>
+      <button id="clear" class="btn small off">Clear finished</button></div>
+    <div id="jobs" class="jobs"><div class="empty dim">No downloads yet. Paste a link above.</div></div>
+  </section>
+
+  <section>
+    <h2>Log</h2>
+    <pre id="log" class="log dim">Press Log on a download to see everything it said.</pre>
+  </section>
+
+  <section>
+    <h2>Update</h2>
+    <div class="row">
+      <button id="check" class="btn">Check</button>
+      <button id="update" class="btn off">Update</button>
+      <span id="updLine" class="dim">&nbsp;</span>
+    </div>
+    <div class="row"><span class="dim">For Python and the Mantra Door: <a href="/api">/api</a> lists every action ·
+      instagram_client.py in the app folder</span></div>
+  </section>
+
+  <div id="msg" class="msg">&nbsp;</div>
+</main>
+
+<footer class="dim">Mantra Productions</footer>
+<script src="/static/app.js?v={{ version }}"></script>
+</body>
+</html>

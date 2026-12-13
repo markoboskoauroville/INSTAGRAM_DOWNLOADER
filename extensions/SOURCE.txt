@@ -1,0 +1,4 @@
+Export Cookies 0.3.2 by Rotem Dan (MIT, LICENSE-export-cookies.txt), the signed file from
+addons.mozilla.org/firefox/addon/export-cookies-txt, sha256
+8bb7d83fc0185c8e789ff1c81d8905cf0bba69294cebec861cca7b45abf1d2b7.
+GI Browser installs it into its own profile; it is never changed here.

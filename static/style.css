@@ -1,0 +1,76 @@
+/* The AGY look (design-language.md §3): near-black ground, sand ink, amber for the one thing in
+   force, slate for what is present but unavailable, red only for a real fault. Monospace. */
+:root {
+  --bg: #0b0d10; --surface: #0d1117; --surface-2: #141a21; --line: #23303d;
+  --amber: #f59e0b; --amber-hi: #fbbf24;
+  --prose: #f2ddb4; --dim: #8a7a5c; --red: #ef4444; --green: #22c55e; --slate: #23303d;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Roboto Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--prose); font-family: var(--mono); font-size: 14px; }
+a { color: var(--amber); }
+header { display: flex; align-items: baseline; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+header .name { color: var(--amber); letter-spacing: 0.08em; text-transform: uppercase; }
+header .ver { color: var(--dim); font-size: 12px; }
+header .dot { margin-left: auto; color: var(--green); }
+header .dot.lost { color: var(--red); }
+main { max-width: 760px; margin: 0 auto; padding: 8px 16px 24px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 12px 0; }
+h2 { margin: 0 0 10px; font-size: 12px; font-weight: normal; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.h2row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.h2row h2 { margin: 0; }
+.h2row .btn { margin-left: auto; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.dim { color: var(--dim); font-size: 12px; }
+
+.btn { min-height: 44px; background: var(--surface-2); border: 1px solid var(--line); color: var(--prose);
+       font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+       padding: 0 18px; border-radius: 999px; cursor: pointer; }
+.btn.small { min-height: 36px; padding: 0 14px; font-size: 11px; }
+.btn.lit { color: var(--bg); background: var(--amber); border-color: var(--amber); }
+.off { opacity: 0.45; pointer-events: none; }
+
+textarea { width: 100%; background: var(--surface-2); color: var(--prose); border: 1px solid var(--line);
+           border-radius: 10px; font-family: var(--mono); font-size: 13px; padding: 10px; resize: vertical; }
+
+/* Logins: three rows, always there; the lamp is the state (green on, slate off). */
+.logins { display: grid; gap: 6px; }
+.login { display: grid; grid-template-columns: 14px 7.5em 1fr auto; align-items: center; gap: 10px;
+         background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px 6px 12px; }
+.led { width: 10px; height: 10px; border-radius: 50%; background: var(--slate); }
+.login.on .led { background: var(--green); }
+
+/* Downloads: a fixed-height list, so new rows never push the page. */
+.jobs { display: grid; gap: 8px; max-height: 60vh; min-height: 120px; overflow-y: auto; }
+.empty { padding: 18px 4px; }
+.job { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.job .top { display: flex; gap: 10px; align-items: baseline; }
+.job .num { color: var(--dim); font-size: 12px; }
+.job .site { color: var(--prose); }
+.job .state { margin-left: auto; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.job.downloading .state, .job.login .state { color: var(--amber); }
+.job.done .state { color: var(--green); }
+.job.failed .state { color: var(--red); }
+.job .url { color: var(--dim); font-size: 12px; overflow-wrap: anywhere; margin-top: 4px; }
+.job .note { font-size: 12px; margin-top: 4px; min-height: 1.2em; color: var(--prose); }
+.job.failed .note { color: var(--red); }
+.job.login .note { color: var(--amber); }
+.job .files { font-size: 12px; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.job .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.bar { height: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar > div { height: 100%; width: 0; background: var(--amber); }
+.job.done .bar > div { background: var(--green); }
+
+.log { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 40vh; min-height: 6em; overflow-y: auto;
+       background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin: 0;
+       font-size: 12px; color: var(--prose); }
+.log.dim { color: var(--dim); }
+
+.msg { min-height: 1.6em; color: var(--amber); font-size: 12px; padding: 4px 2px; }
+.msg.err { color: var(--red); }
+footer { text-align: center; padding: 16px; }
+@media (max-width: 520px) {
+  .login { grid-template-columns: 14px 1fr auto; }
+  .login .st { grid-column: 2; grid-row: 2; }
+  .login .btn { grid-row: 1 / span 2; grid-column: 3; }
+}
