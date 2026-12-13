@@ -314,6 +314,17 @@ def _():
     eq(os.listdir(out), ["fake_CCC.jpg"])
 
 
+@test("a link downloaded before counts as done (the engine skips it), not as a bad login")
+def _():
+    out = tempfile.mkdtemp()
+    for _round in (1, 2):
+        r = subprocess.run([sys.executable, os.path.join(HERE, "instagram.py"),
+                            "https://www.instagram.com/p/AGAIN/", "-o", out],
+                           capture_output=True, text=True, timeout=60, cwd=DATA)
+        eq(r.returncode, 0, f"round {_round}: " + r.stdout[-300:] + r.stderr[-300:])
+    eq(os.listdir(out), ["fake_AGAIN.jpg"])
+
+
 @test("the Python client queues a batch and waits for it")
 def _():
     os.environ["INSTAGRAM_PORT"] = str(PORT)

@@ -577,10 +577,29 @@ def fetch(url, site, output_dir, cookie_path):
             said += run_gallery_dl(cookie_path, output_dir, url)
         else:
             said += run_ytdlp(cookie_path, output_dir, url, ctype, site)
-        new = media_only(snapshot(output_dir) - before)
+        new = media_only(snapshot(output_dir) - before) | already_there(said, output_dir)
         if new:
             break
     return new, said
+
+
+ALREADY_RES = (re.compile(r"^# (.+)$", re.M),                                   # gallery-dl: skipped, exists
+               re.compile(r"^\[download\] (.+) has already been downloaded", re.M))   # yt-dlp
+
+
+def already_there(said, output_dir):
+    """Files the engine skipped because an earlier download saved them: a success, not a refusal."""
+    out = Path(output_dir).resolve()
+    found = set()
+    for rx in ALREADY_RES:
+        for m in rx.finditer(said):
+            f = Path(m.group(1).strip())
+            try:
+                if f.is_file() and f.resolve().parent == out:
+                    found.add(f)
+            except OSError:
+                pass
+    return media_only(found)
 
 
 def report(output_dir, new_files, refused, site):

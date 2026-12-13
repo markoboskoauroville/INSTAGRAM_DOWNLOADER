@@ -15,6 +15,9 @@ if "nothing" in url:
     sys.exit(0)
 os.makedirs(out, exist_ok=True)
 name = os.path.join(out, "fake_" + url.rstrip("/").rsplit("/", 1)[-1] + ".jpg")
+if os.path.exists(name):                       # like gallery-dl: skip, and say so with "# path"
+    print("# " + name)
+    sys.exit(0)
 with open(name, "wb") as f:
     f.write(b"\xff\xd8\xff" + b"0" * 100)
 print(name)

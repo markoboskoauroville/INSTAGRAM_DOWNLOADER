@@ -199,13 +199,19 @@ def prepare_profile():
 
 
 def running():
+    """Is a browser on our profile running? Read from `ps`, not pgrep: `pgrep -f "--profile …"`
+    reads the pattern as its own option (always "no", the macOS runner, v1), and in some
+    environments pgrep matches itself (always "yes", Termux PRoot)."""
     try:
-        # The pattern must not start with "-": pgrep would read "--profile ..." as its own option
-        # and answer "no" for ever (seen on the macOS runner, v1).
-        r = subprocess.run(["pgrep", "-f", str(PROFILE)], capture_output=True, timeout=5)
-        return r.returncode == 0
+        r = subprocess.run(["ps", "-axo", "pid=,command="], capture_output=True, text=True, timeout=5)
     except (OSError, subprocess.TimeoutExpired):
         return False
+    me, needle = os.getpid(), f"--profile {PROFILE}"
+    for line in r.stdout.splitlines():
+        pid, _, cmd = line.strip().partition(" ")
+        if needle in cmd and pid.isdigit() and int(pid) != me and not cmd.lstrip().startswith("ps "):
+            return True
+    return False
 
 
 def open_url(url=None, headless=False):
