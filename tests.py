@@ -400,13 +400,13 @@ def _():
 
 @test("the installer parses and ends in its sentinel line")
 def _():
-    inst = os.path.join(HERE, "1sh_i_instagram_downloader.sh")
+    inst = os.path.join(HERE, "2sh_i_instagram_downloader.sh")
     r = subprocess.run(["bash", "-n", inst], capture_output=True, text=True)
     eq(r.returncode, 0, r.stderr)
     r = subprocess.run(["bash", "-n", os.path.join(HERE, "run.sh")], capture_output=True, text=True)
     eq(r.returncode, 0, r.stderr)
     last = Path(inst).read_text().rstrip().splitlines()[-1]
-    if not last.startswith("# END OF 1sh_i_instagram_downloader.sh"):
+    if not last.startswith("# END OF 2sh_i_instagram_downloader.sh"):
         raise AssertionError(last)
 
 

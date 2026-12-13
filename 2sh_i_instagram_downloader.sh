@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Instagram Downloader — install, version 1          (macOS, Termux, Linux)
+# Instagram Downloader — install, version 2          (macOS, Termux, Linux)
 #
-#   bash 1sh_i_instagram_downloader.sh
-#   curl -fsSL https://raw.githubusercontent.com/markoboskoauroville/INSTAGRAM_DOWNLOADER/main/1sh_i_instagram_downloader.sh | bash
+#   bash 2sh_i_instagram_downloader.sh
+#   curl -fsSL https://raw.githubusercontent.com/markoboskoauroville/INSTAGRAM_DOWNLOADER/main/2sh_i_instagram_downloader.sh | bash
 #
 # The house installer (flask-app-standard.md, from GDRIVE_DOWNLOADER_FLASK_MACOS):
 #   1 CHECKS   everything is checked before anything is touched, in plain words
@@ -17,7 +17,7 @@
 # the app folder, so neither this installer nor an update can touch it.
 # =============================================================================
 
-VERSION=1
+VERSION=2
 APP_ID="instagram"
 NAME="Instagram Downloader"
 CMD="instagram"
@@ -343,4 +343,4 @@ printf '%s  ══════════════════════�
 ask "Start it now?  y = yes   n = later" "yn" never
 [ "$REPLY_KEY" = "y" ] && exec "$BIN_MAIN/$CMD"
 dim "  Type  $CMD  whenever you are ready."; say ""
-# END OF 1sh_i_instagram_downloader.sh — an updater that fetches this file checks this line is here
+# END OF 2sh_i_instagram_downloader.sh — an updater that fetches this file checks this line is here

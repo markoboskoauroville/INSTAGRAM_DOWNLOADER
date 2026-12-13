@@ -200,7 +200,9 @@ def prepare_profile():
 
 def running():
     try:
-        r = subprocess.run(["pgrep", "-f", f"--profile {PROFILE}"], capture_output=True, timeout=5)
+        # The pattern must not start with "-": pgrep would read "--profile ..." as its own option
+        # and answer "no" for ever (seen on the macOS runner, v1).
+        r = subprocess.run(["pgrep", "-f", str(PROFILE)], capture_output=True, timeout=5)
         return r.returncode == 0
     except (OSError, subprocess.TimeoutExpired):
         return False

@@ -34,7 +34,7 @@ jobs:
       - name: The installer, end to end (no terminal, so INSTAGRAM_YES answers y)
         run: |
           INSTAGRAM_YES=1 INSTAGRAM_REPO="$GITHUB_WORKSPACE" INSTAGRAM_BRANCH="$GITHUB_REF_NAME" \
-            bash 1sh_i_instagram_downloader.sh < /dev/null
+            bash 2sh_i_instagram_downloader.sh < /dev/null
       - name: The command
         run: |
           instagram version

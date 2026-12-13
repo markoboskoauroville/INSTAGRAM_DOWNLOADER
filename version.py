@@ -6,6 +6,8 @@ the app. Bumped on EVERY change, however small. One line per version: what chang
 
 v1 (13.12.2026): first version. The macOS (and Termux) edition of gi: the page, the remote-door
     API, GI Browser with Export Cookies, Instagram / Facebook / YouTube, @name for stories.
+v2 (13.12.2026): GI Browser's "is it running" check always said no (pgrep read the pattern as
+    an option); the page now shows "GI Browser is open".
 """
 
-APP_VERSION = 1
+APP_VERSION = 2
